@@ -1,26 +1,262 @@
 @import "tailwindcss";
 
+/* Self-hosted WOFF2 fonts — zero external CDN dependency */
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("/fonts/barlow-condensed-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("/fonts/barlow-condensed-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("/fonts/barlow-condensed-latin-800-normal.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Public Sans";
+  src: url("/fonts/public-sans-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Public Sans";
+  src: url("/fonts/public-sans-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Public Sans";
+  src: url("/fonts/public-sans-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Public Sans";
+  src: url("/fonts/public-sans-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains-mono-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ground-concourse: #141b23;
+  --surface-header: #18212b;
+  --surface-panel: #1b242f;
+  --surface-elevated: #222e3c;
+  --surface-inset: #111820;
+
+  --border-hairline: #2f3f50;
+  --border-strong: #4a5e75;
+
+  --ink-primary: #f2f4f6;
+  --ink-secondary: #c6d1dc;
+  --ink-muted: #98a9ba;
+
+  --line-emerald: #1f9d64;
+  --header-emerald: #146b43;
+  --badge-emerald-bg: #0f3b28;
+  --badge-emerald-ink: #b9f0d5;
+
+  --line-orange: #ea6a1f;
+  --header-orange: #a83d08;
+  --badge-orange-bg: #401a08;
+  --badge-orange-ink: #ffd2b8;
+
+  --line-cobalt: #3b78f7;
+  --header-cobalt: #1d55c9;
+  --badge-cobalt-bg: #102a63;
+  --badge-cobalt-ink: #cfe0ff;
+
+  --focus-ring: #6aa0ff;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--ground-concourse);
+  --color-foreground: var(--ink-primary);
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-sans: "Public Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  background-color: var(--ground-concourse);
+  color: var(--ink-primary);
+  scroll-behavior: smooth;
+  scrollbar-color: var(--border-strong) var(--ground-concourse);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background-color: var(--ground-concourse);
+  color: var(--ink-primary);
+  font-family: "Public Sans", system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  caret-color: var(--line-cobalt);
+}
+
+::selection {
+  background-color: var(--header-cobalt);
+  color: var(--ink-primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Riveted architectural concourse station-tile ground */
+.concourse-ground {
+  background-color: var(--ground-concourse);
+  background-image:
+    radial-gradient(circle at 14px 14px, rgba(160, 180, 200, 0.2) 1.5px, transparent 1.7px),
+    radial-gradient(circle at calc(100% - 14px) 14px, rgba(160, 180, 200, 0.2) 1.5px, transparent 1.7px),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px,
+      transparent 240px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.02) 0px,
+      rgba(255, 255, 255, 0.02) 1px,
+      transparent 1px,
+      transparent 180px
+    );
+}
+
+.font-display {
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+}
+
+.font-mono-tabular {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.station-panel {
+  background-color: var(--surface-panel);
+  border: 1px solid var(--border-hairline);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 8px 24px rgba(4, 8, 14, 0.35);
+}
+
+.station-panel-active {
+  border-color: var(--border-strong);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 12px 28px rgba(4, 8, 14, 0.5);
+}
+
+.transit-link {
+  text-decoration: none;
+  text-underline-offset: 4px;
+  transition: color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.transit-link:hover {
+  text-decoration: underline;
+}
+
+.route-button {
+  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.route-button:hover {
+  transform: translateY(-1px);
+}
+
+.route-button:active {
+  transform: translateY(0);
+}
+
+/* Subtle entrance on initial load from visible default */
+@keyframes concourseSettle {
+  from {
+    opacity: 0.85;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.concourse-enter {
+  animation: concourseSettle 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--header-cobalt);
+  color: var(--ink-primary);
+  padding: 0.65rem 1rem;
+  font-weight: 600;
+  border-radius: 0 0 6px 0;
+}
+
+.skip-link:focus {
+  left: 0;
 }

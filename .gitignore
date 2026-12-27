@@ -50,6 +50,8 @@ next-env.d.ts
 **/.impeccable/hook.pending.json
 **/.impeccable/*.png
 **/.impeccable/review/
+**/.impeccable/build/
+**/.impeccable/mocks/
 **/.impeccable/questions/
 **/.impeccable/live/server.json
 **/.impeccable/live/sessions/

@@ -15,6 +15,6 @@ const eslintConfig = [
 ];
 
 export default [
-  eslintConfig,
+  ...eslintConfig,
   eslintConfigPrettier,
 ];

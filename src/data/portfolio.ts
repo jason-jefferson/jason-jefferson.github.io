@@ -65,11 +65,11 @@ export const PROFILE = {
 };
 
 export const STATUS_LEDGER: { value: string; label: string }[] = [
-  { value: "8.5+ YRS", label: "Frontend experience" },
-  { value: "175+ PAGES", label: "GoHenry & Boathouse" },
-  { value: "OPEN", label: "Remote / Philly" },
-  { value: "WCAG AA", label: "Accessibility & SEO" },
-  { value: "STATIC", label: "GitHub Pages export" },
+  { value: "8.5+ YRS EXPERIENCE", label: "Frontend" },
+  { value: "175+ PAGES SHIPPED", label: "GoHenry & Boathouse" },
+  { value: "OPEN · REMOTE / PHILLY", label: "Available" },
+  { value: "WCAG AA COMPLIANT", label: "A11y & SEO" },
+  { value: "STATIC GITHUB PAGES", label: "Next.js 15" },
 ];
 
 export const PROJECTS: ProjectItem[] = [

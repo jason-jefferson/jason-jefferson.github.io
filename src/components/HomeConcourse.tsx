@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   CAREER_STOPS,
   LINE_TOKENS,
@@ -12,6 +12,7 @@ import {
 } from "@/data/portfolio";
 import { HeadshotSlot, ProjectMediaSlot } from "./AssetSlot";
 import { ArrowRightIcon, ArrowUpRightIcon, ClockIcon, DownloadIcon } from "./Icons";
+import { TransitJunctionSvg } from "./TransitJunctionSvg";
 
 const LINE_ORDER: { id: string; num: "01" | "02" | "03"; color: LineColor; label: string }[] = [
   { id: "safety-champion-hub", num: "01", color: "emerald", label: "Safety Champion Hub" },
@@ -22,363 +23,237 @@ const LINE_ORDER: { id: string; num: "01" | "02" | "03"; color: LineColor; label
 export function HomeConcourse() {
   const [pinnedStation, setPinnedStation] = useState<string | null>(null);
   const [hoveredStation, setHoveredStation] = useState<string | null>(null);
-  const activeStation = hoveredStation ?? pinnedStation;
+
+  const highlightedStation = hoveredStation ?? pinnedStation;
+  const pinnedMeta = LINE_ORDER.find((line) => line.id === pinnedStation) ?? null;
 
   const leadProject = PROJECTS[0];
   const secondaryProjects = [PROJECTS[1], PROJECTS[2]];
+
+  useEffect(() => {
+    if (!pinnedStation) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setPinnedStation(null);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [pinnedStation]);
 
   const togglePin = (id: string) => {
     setPinnedStation((prev) => (prev === id ? null : id));
   };
 
   const stationOpacity = (id: string) => {
-    if (!activeStation) return 1;
-    return activeStation === id ? 1 : 0.36;
-  };
-
-  const lineOpacity = (id: string) => {
-    if (!activeStation) return 1;
-    return activeStation === id ? 1 : 0.28;
+    if (!highlightedStation) return 1;
+    return highlightedStation === id ? 1 : 0.38;
   };
 
   const panelActiveClass = (id: string) =>
-    activeStation === id ? "station-panel-active" : "";
+    highlightedStation === id ? "station-panel-active" : "";
 
   return (
     <>
-      {/* Hero + Interlocking Dark Junction Region */}
-      <section className="mx-auto max-w-[1360px] px-4 pt-5 sm:px-6 lg:px-8">
-        <div className="concourse-enter grid items-stretch gap-5 xl:grid-cols-[minmax(0,1fr)_224px]">
-          {/* Left Unified Borderless Concourse Canvas (Nameplate + Status Ledger + Interlocking Junction SVG) */}
-          <div className="relative flex min-w-0 w-full flex-col gap-5 md:grid md:grid-cols-[minmax(0,1fr)_320px] md:items-center xl:block xl:aspect-[1040/310]">
-            {/* Upper-left: Wayfinding nameplate & concise thesis */}
-            <div className="relative z-20 xl:w-[53%] xl:pt-1">
-              <h1 className="font-display text-[clamp(3rem,5.2vw,4.7rem)] font-extrabold leading-[0.89] tracking-[-0.015em] text-[var(--ink-primary)] uppercase">
-                {PROFILE.name}
-              </h1>
-              <p className="mt-2.5 max-w-[50ch] text-[14.5px] leading-[1.46] text-[var(--ink-secondary)]">
-                <strong className="font-semibold text-[var(--ink-primary)]">
-                  Frontend Engineer
-                </strong>{" "}
-                · 8.5+ years across React, TypeScript, Angular, Next.js, WCAG AA,
-                and technical SEO.
-              </p>
-              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-[12.5px] font-semibold">
-                <a
-                  href={`mailto:${PROFILE.email}`}
-                  className="route-button inline-flex items-center gap-1.5 rounded-[5px] px-3.5 py-2 text-[12px] font-bold tracking-[0.04em] text-white uppercase sm:hidden"
-                  style={{ backgroundColor: "var(--header-cobalt)" }}
-                >
-                  Email Jason
-                  <ArrowUpRightIcon className="h-3.5 w-3.5" />
-                </a>
-                <Link
-                  href="/projects"
-                  className="transit-link inline-flex items-center gap-1 text-[var(--ink-primary)] hover:text-[#9bc0ff]"
-                >
-                  Explore 3 projects
-                  <ArrowRightIcon className="h-3.5 w-3.5" />
-                </Link>
-                <a
-                  href={PROFILE.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="transit-link inline-flex items-center gap-1 text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
-                >
-                  LinkedIn
-                  <ArrowUpRightIcon className="h-3 w-3" />
-                </a>
-                <a
-                  href={PROFILE.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="transit-link inline-flex items-center gap-1 text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
-                >
-                  GitHub
-                  <ArrowUpRightIcon className="h-3 w-3" />
-                </a>
-                <a
-                  href={PROFILE.resumePdfUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="transit-link inline-flex items-center gap-1 text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
-                >
-                  <DownloadIcon className="h-3 w-3" />
-                  Resume PDF
-                </a>
-              </div>
+      {/* Unified Hero + Braided Dark Junction Region */}
+      <section className="mx-auto max-w-[1360px] px-4 pt-5 sm:px-6 sm:pt-6 lg:px-8">
+        <div className="concourse-enter grid items-stretch gap-5 lg:grid-cols-[minmax(0,1fr)_224px]">
+          {/* Left + Center Unified Concourse Canvas (transparent ground — no box around tracks) */}
+          <div className="relative flex flex-col justify-between lg:aspect-[1000/305] lg:min-h-[290px]">
+            {/* Integrated Braided Subway Junction (desktop lg+) */}
+            <div className="hidden lg:pointer-events-auto lg:absolute lg:inset-0 lg:block">
+              <TransitJunctionSvg
+                hoveredStation={hoveredStation}
+                pinnedStation={pinnedStation}
+                onHover={setHoveredStation}
+                onTogglePin={togglePin}
+              />
             </div>
 
-            {/* Upper-right: Fixed 5-row tabular status ledger (east of northbound split, above eastbound lines) */}
-            <dl
-              className="station-panel relative z-20 flex flex-col divide-y divide-[var(--border-hairline)] xl:absolute xl:top-1.5 xl:right-0 xl:w-[35.5%]"
-              aria-label="Engineering status and verified summary"
-            >
-              {STATUS_LEDGER.map((row) => (
-                <div
-                  key={row.value}
-                  className="flex items-baseline justify-between gap-3 px-3.5 py-[6px] 2xl:py-[7.5px]"
-                >
-                  <dt className="font-mono-tabular whitespace-nowrap text-[11.5px] font-semibold tracking-[0.04em] text-[var(--ink-primary)] uppercase">
-                    {row.value}
-                  </dt>
-                  <dd className="text-right text-[11.5px] font-medium text-[var(--ink-muted)]">
-                    {row.label}
-                  </dd>
+            {/* Foreground Identity + Open Northbound Track Corridor + Status Ledger */}
+            <div className="pointer-events-none relative z-10 grid items-start gap-5 lg:grid-cols-[minmax(0,58.5%)_10.5%_minmax(0,31%)] lg:gap-0 lg:pt-2">
+              {/* Column 1: Wayfinding nameplate & concise factual thesis */}
+              <div className="pointer-events-auto flex flex-col justify-start lg:pr-4">
+                <h1 className="font-display text-[clamp(3.1rem,5.25vw,4.75rem)] font-extrabold leading-[0.88] tracking-[-0.015em] text-[var(--ink-primary)] uppercase">
+                  {PROFILE.name}
+                </h1>
+                <p className="mt-2.5 max-w-[50ch] text-[14px] leading-[1.45] text-[var(--ink-secondary)] xl:text-[14.5px]">
+                  <strong className="font-semibold text-[var(--ink-primary)]">
+                    Frontend Engineer
+                  </strong>{" "}
+                  · 8.5+ years across React, TypeScript, Angular, Next.js, WCAG
+                  AA, and technical SEO.
+                </p>
+                <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-[12.5px] font-semibold">
+                  <a
+                    href={`mailto:${PROFILE.email}`}
+                    className="route-button inline-flex items-center gap-1.5 rounded-[5px] px-3.5 py-2 text-[12px] font-bold tracking-[0.04em] text-white uppercase sm:hidden"
+                    style={{ backgroundColor: "var(--header-cobalt)" }}
+                  >
+                    Email Jason
+                    <ArrowUpRightIcon className="h-3.5 w-3.5" />
+                  </a>
+                  <Link
+                    href="/projects"
+                    className="transit-link inline-flex items-center gap-1.5 text-[var(--ink-primary)] hover:text-[#9bc0ff]"
+                  >
+                    Explore 3 projects
+                    <ArrowRightIcon className="h-3.5 w-3.5" />
+                  </Link>
+                  <a
+                    href={PROFILE.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transit-link inline-flex items-center gap-1 text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                  >
+                    LinkedIn
+                    <ArrowUpRightIcon className="h-3 w-3" />
+                  </a>
+                  <a
+                    href={PROFILE.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transit-link inline-flex items-center gap-1 text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                  >
+                    GitHub
+                    <ArrowUpRightIcon className="h-3 w-3" />
+                  </a>
+                  <a
+                    href={PROFILE.resumePdfUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transit-link inline-flex items-center gap-1.5 text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                  >
+                    <DownloadIcon className="h-3.5 w-3.5" />
+                    Resume PDF
+                  </a>
                 </div>
-              ))}
-            </dl>
+              </div>
 
-            {/* Desktop Interlocking Dark Junction Diagram — borderless straight on the riveted concourse */}
-            <div
-              className="hidden xl:pointer-events-none xl:absolute xl:inset-0 xl:z-10 xl:block"
-              aria-hidden="true"
-            >
-              <svg
-                viewBox="0 0 1040 310"
-                className="h-full w-full overflow-visible"
-                preserveAspectRatio="xMidYMax meet"
-                fill="none"
+              {/* Column 2: Open vertical corridor for northbound Cobalt 03 & Orange 02 tracks */}
+              <div className="hidden lg:block" aria-hidden="true" />
+
+              {/* Column 3: Compact 5-row tabular status ledger (sits cleanly above continuing Eastbound 02 & 01 lines) */}
+              <dl
+                className="station-panel pointer-events-auto divide-y divide-[var(--border-hairline)] lg:mt-1"
+                aria-label="Engineering status and verified summary"
               >
-                {/* Emerald Line (01 west -> X-cross -> eastbound 03) */}
-                <g
-                  className="transition-opacity duration-200"
-                  style={{ opacity: lineOpacity("safety-champion-hub") }}
-                >
-                  <path
-                    d="M 32 204 L 144 204 L 228 288 L 1002 288"
-                    stroke="#1f9d64"
-                    strokeWidth="9"
-                    strokeLinejoin="round"
-                    strokeLinecap="butt"
-                  />
-                  {/* Westbound 01 badge */}
-                  <rect x="0" y="191" width="32" height="26" rx="3" fill="#146b43" />
-                  <text
-                    x="16"
-                    y="209"
-                    textAnchor="middle"
-                    fill="#f2f4f6"
-                    fontSize="13"
-                    fontWeight="700"
-                    fontFamily="JetBrains Mono, monospace"
+                {STATUS_LEDGER.map((row) => (
+                  <div
+                    key={row.value}
+                    className="flex items-center justify-between gap-2 px-3.5 py-1.5 lg:py-[7px]"
                   >
-                    01
-                  </text>
-                  {/* Eastbound 03 badge */}
-                  <rect x="1002" y="275" width="34" height="26" rx="3" fill="#146b43" />
-                  <text
-                    x="1019"
-                    y="293"
-                    textAnchor="middle"
-                    fill="#f2f4f6"
-                    fontSize="13"
-                    fontWeight="700"
-                    fontFamily="JetBrains Mono, monospace"
-                  >
-                    03
-                  </text>
-                </g>
+                    <dt className="whitespace-nowrap font-mono-tabular text-[11px] font-semibold tracking-[0.03em] text-[var(--ink-primary)] uppercase xl:text-[11.5px]">
+                      {row.value}
+                    </dt>
+                    <dd className="hidden text-right text-[11px] font-medium text-[var(--ink-muted)] xl:block">
+                      {row.label}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
 
-                {/* Cobalt Blue Line (03 west -> X-cross -> northbound 01) */}
-                <g
-                  className="transition-opacity duration-200"
-                  style={{ opacity: lineOpacity("youtube-ai-knowledge-hub") }}
-                >
-                  <path
-                    d="M 32 288 L 144 288 L 228 204 L 516 204 L 588 132 L 588 42"
-                    stroke="#3b78f7"
-                    strokeWidth="9"
-                    strokeLinejoin="round"
-                    strokeLinecap="butt"
-                  />
-                  {/* Westbound 03 badge */}
-                  <rect x="0" y="275" width="32" height="26" rx="3" fill="#1d55c9" />
-                  <text
-                    x="16"
-                    y="293"
-                    textAnchor="middle"
-                    fill="#f2f4f6"
-                    fontSize="13"
-                    fontWeight="700"
-                    fontFamily="JetBrains Mono, monospace"
+            {/* Compact interactive route selector on tablet/mobile (< lg) */}
+            <div
+              className="mt-4 flex flex-wrap items-center gap-2 lg:hidden"
+              aria-label="Featured project routes"
+            >
+              {LINE_ORDER.map((line) => {
+                const token = LINE_TOKENS[line.color];
+                const isPinned = pinnedStation === line.id;
+                const isHighlighted = highlightedStation === line.id;
+                return (
+                  <button
+                    key={line.id}
+                    type="button"
+                    onClick={() => togglePin(line.id)}
+                    onMouseEnter={() => setHoveredStation(line.id)}
+                    onMouseLeave={() => setHoveredStation(null)}
+                    aria-pressed={isPinned}
+                    className="inline-flex items-center gap-2 rounded-[4px] border px-2.5 py-1.5 font-mono-tabular text-[11.5px] font-semibold text-[var(--ink-primary)] transition-colors"
+                    style={{
+                      backgroundColor: isPinned
+                        ? token.headerBg
+                        : isHighlighted
+                          ? "var(--surface-elevated)"
+                          : "var(--surface-panel)",
+                      borderColor: isPinned ? "#f2f4f6" : token.lineBg,
+                    }}
                   >
-                    03
-                  </text>
-                  {/* Northbound 01 badge */}
-                  <rect x="572" y="14" width="32" height="27" rx="3" fill="#1d55c9" />
-                  <text
-                    x="588"
-                    y="32.5"
-                    textAnchor="middle"
-                    fill="#f2f4f6"
-                    fontSize="13"
-                    fontWeight="700"
-                    fontFamily="JetBrains Mono, monospace"
-                  >
-                    01
-                  </text>
-                </g>
-
-                {/* Signal Orange Line (02 west -> northbound 02, plus dashed express spur -> eastbound 02) */}
-                <g
-                  className="transition-opacity duration-200"
-                  style={{ opacity: lineOpacity("pixelpolish") }}
-                >
-                  {/* Primary track turning northbound parallel to Cobalt */}
-                  <path
-                    d="M 32 234 L 544 234 L 622 156 L 622 42"
-                    stroke="#ea6a1f"
-                    strokeWidth="9"
-                    strokeLinejoin="round"
-                    strokeLinecap="butt"
-                  />
-                  {/* Secondary dashed express spur continuing eastbound below Status Ledger */}
-                  <line x1="196" y1="186" x2="208" y2="186" stroke="#ea6a1f" strokeWidth="8.5" />
-                  <line x1="215" y1="186" x2="227" y2="186" stroke="#ea6a1f" strokeWidth="8.5" />
-                  <line x1="234" y1="186" x2="246" y2="186" stroke="#ea6a1f" strokeWidth="8.5" />
-                  <path
-                    d="M 254 186 L 320 186 L 392 258 L 1002 258"
-                    stroke="#ea6a1f"
-                    strokeWidth="8.5"
-                    strokeLinejoin="round"
-                    strokeLinecap="butt"
-                  />
-                  {/* Westbound 02 badge */}
-                  <rect x="0" y="221" width="32" height="26" rx="3" fill="#b8440a" />
-                  <text
-                    x="16"
-                    y="239"
-                    textAnchor="middle"
-                    fill="#f2f4f6"
-                    fontSize="13"
-                    fontWeight="700"
-                    fontFamily="JetBrains Mono, monospace"
-                  >
-                    02
-                  </text>
-                  {/* Northbound 02 badge */}
-                  <rect x="606" y="14" width="32" height="27" rx="3" fill="#b8440a" />
-                  <text
-                    x="622"
-                    y="32.5"
-                    textAnchor="middle"
-                    fill="#f2f4f6"
-                    fontSize="13"
-                    fontWeight="700"
-                    fontFamily="JetBrains Mono, monospace"
-                  >
-                    02
-                  </text>
-                  {/* Eastbound 02 badge */}
-                  <rect x="1002" y="245" width="34" height="26" rx="3" fill="#b8440a" />
-                  <text
-                    x="1019"
-                    y="263"
-                    textAnchor="middle"
-                    fill="#f2f4f6"
-                    fontSize="13"
-                    fontWeight="700"
-                    fontFamily="JetBrains Mono, monospace"
-                  >
-                    02
-                  </text>
-                </g>
-
-                {/* Crisp Vignelli White Transfer Capsules & Station Dots */}
-                {/* Transfer 1 (vertical @ x=144) */}
-                <g>
-                  <line x1="144" y1="204" x2="144" y2="288" stroke="#141b23" strokeWidth="14" strokeLinecap="round" />
-                  <line x1="144" y1="204" x2="144" y2="288" stroke="#f2f4f6" strokeWidth="7" strokeLinecap="round" />
-                  <circle cx="144" cy="204" r="7" fill="#f2f4f6" stroke="#141b23" strokeWidth="3" />
-                  <circle cx="144" cy="234" r="7" fill="#f2f4f6" stroke="#141b23" strokeWidth="3" />
-                  <circle cx="144" cy="288" r="7" fill="#f2f4f6" stroke="#141b23" strokeWidth="3" />
-                </g>
-
-                {/* Transfer 2 (vertical @ x=398, spanning all 4 horizontal rails) */}
-                <g>
-                  <line x1="398" y1="204" x2="398" y2="288" stroke="#141b23" strokeWidth="14" strokeLinecap="round" />
-                  <line x1="398" y1="204" x2="398" y2="288" stroke="#f2f4f6" strokeWidth="7" strokeLinecap="round" />
-                  <circle cx="398" cy="204" r="7" fill="#f2f4f6" stroke="#141b23" strokeWidth="3" />
-                  <circle cx="398" cy="234" r="6.5" fill="#f2f4f6" stroke="#141b23" strokeWidth="3" />
-                  <circle cx="398" cy="258" r="6.5" fill="#f2f4f6" stroke="#141b23" strokeWidth="3" />
-                  <circle cx="398" cy="288" r="7" fill="#f2f4f6" stroke="#141b23" strokeWidth="3" />
-                </g>
-
-                {/* Transfer 3 (vertical @ x=504, just west of northbound split) */}
-                <g>
-                  <line x1="504" y1="204" x2="504" y2="288" stroke="#141b23" strokeWidth="14" strokeLinecap="round" />
-                  <line x1="504" y1="204" x2="504" y2="288" stroke="#f2f4f6" strokeWidth="7" strokeLinecap="round" />
-                  <circle cx="504" cy="204" r="7" fill="#f2f4f6" stroke="#141b23" strokeWidth="3" />
-                  <circle cx="504" cy="234" r="6.5" fill="#f2f4f6" stroke="#141b23" strokeWidth="3" />
-                  <circle cx="504" cy="258" r="6.5" fill="#f2f4f6" stroke="#141b23" strokeWidth="3" />
-                  <circle cx="504" cy="288" r="7" fill="#f2f4f6" stroke="#141b23" strokeWidth="3" />
-                </g>
-
-                {/* Northbound Transfer (horizontal @ y=104, linking Cobalt & Orange) */}
-                <g>
-                  <line x1="588" y1="104" x2="622" y2="104" stroke="#141b23" strokeWidth="14" strokeLinecap="round" />
-                  <line x1="588" y1="104" x2="622" y2="104" stroke="#f2f4f6" strokeWidth="7" strokeLinecap="round" />
-                  <circle cx="588" cy="104" r="7" fill="#f2f4f6" stroke="#141b23" strokeWidth="3" />
-                  <circle cx="622" cy="104" r="7" fill="#f2f4f6" stroke="#141b23" strokeWidth="3" />
-                </g>
-              </svg>
+                    <span>{line.num}</span>
+                    <span>{line.label}</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
-          {/* Right Column: Full-height Framed Portrait Station Slot */}
-          <div className="mx-auto w-full max-w-[232px] xl:mx-0 xl:max-w-none">
+          {/* Far Right: Framed Portrait Station Slot */}
+          <div className="mx-auto flex w-full max-w-[230px] flex-col justify-center lg:max-w-none">
             <HeadshotSlot src={PROFILE.headshotSrc} alt={PROFILE.headshotAlt} />
           </div>
         </div>
 
-        {/* Accessible interactive route selector strip (pins/highlights lines cleanly on keyboard & mobile) */}
-        <div
-          className="mt-4 mb-5 flex flex-wrap items-center gap-2 lg:mt-3 lg:mb-4"
-          role="group"
-          aria-label="Highlight project route"
-        >
-          {LINE_ORDER.map((line) => {
-            const token = LINE_TOKENS[line.color];
-            const isPinned = pinnedStation === line.id;
-            const isHighlighted = activeStation === line.id;
-            return (
-              <button
-                key={line.id}
-                type="button"
-                onClick={() => togglePin(line.id)}
-                onMouseEnter={() => setHoveredStation(line.id)}
-                onMouseLeave={() => setHoveredStation(null)}
-                aria-pressed={isPinned}
-                className="inline-flex items-center gap-2 rounded-[4px] border px-2.5 py-1 font-mono-tabular text-[11.5px] font-semibold text-[var(--ink-primary)] transition-colors"
-                style={{
-                  backgroundColor: isPinned
-                    ? token.headerBg
-                    : isHighlighted
-                      ? "var(--surface-elevated)"
-                      : "var(--surface-panel)",
-                  borderColor: isHighlighted ? token.lineBg : "var(--border-hairline)",
-                }}
+        {/* Route Filter / Pin Indicator Strip */}
+        <div className="mt-3 mb-4 flex min-h-[26px] flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-2 text-[11.5px] font-medium text-[var(--ink-muted)]">
+            <span className="hidden lg:inline">
+              Hover a track or station to preview · Click to pin a route
+            </span>
+            {pinnedMeta && (
+              <span
+                className="inline-flex items-center gap-2 rounded-[4px] border border-[var(--border-strong)] px-2.5 py-0.5 font-mono-tabular text-[11px] font-semibold text-[var(--ink-primary)]"
+                style={{ backgroundColor: "var(--surface-elevated)" }}
+                role="status"
+                aria-live="polite"
               >
                 <span
                   className="inline-block h-2 w-2 rounded-full"
-                  style={{ backgroundColor: isPinned ? "#f2f4f6" : token.lineBg }}
+                  style={{ backgroundColor: LINE_TOKENS[pinnedMeta.color].lineBg }}
                   aria-hidden="true"
                 />
-                <span>{line.num}</span>
-                <span>{line.label}</span>
-              </button>
-            );
-          })}
-          {pinnedStation && (
-            <button
-              type="button"
-              onClick={() => setPinnedStation(null)}
-              className="transit-link ml-1 font-mono-tabular text-[11px] font-medium text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
-            >
-              Show all lines
-            </button>
-          )}
+                Pinned: {pinnedMeta.num} {pinnedMeta.label}
+                <button
+                  type="button"
+                  onClick={() => setPinnedStation(null)}
+                  className="ml-1 underline decoration-[var(--ink-muted)] underline-offset-2 hover:text-white"
+                >
+                  Clear
+                </button>
+              </span>
+            )}
+          </div>
+
+          <div className="hidden items-center gap-1.5 lg:flex">
+            {LINE_ORDER.map((line) => {
+              const token = LINE_TOKENS[line.color];
+              const isPinned = pinnedStation === line.id;
+              return (
+                <button
+                  key={line.id}
+                  type="button"
+                  onClick={() => togglePin(line.id)}
+                  onMouseEnter={() => setHoveredStation(line.id)}
+                  onMouseLeave={() => setHoveredStation(null)}
+                  aria-pressed={isPinned}
+                  className="inline-flex items-center gap-1.5 rounded-[3px] border px-2 py-0.5 font-mono-tabular text-[11px] font-semibold transition-colors"
+                  style={{
+                    backgroundColor: isPinned ? token.headerBg : "var(--surface-panel)",
+                    borderColor: isPinned ? "#f2f4f6" : "var(--border-hairline)",
+                    color: isPinned ? "#ffffff" : "var(--ink-secondary)",
+                  }}
+                >
+                  <span
+                    className="inline-block h-2 w-2 rounded-full"
+                    style={{ backgroundColor: token.lineBg }}
+                    aria-hidden="true"
+                  />
+                  {line.num}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         {/* Three-Column Lower Concourse Grid */}
@@ -388,7 +263,7 @@ export function HomeConcourse() {
             id="station-01"
             onMouseEnter={() => setHoveredStation(leadProject.id)}
             onMouseLeave={() => setHoveredStation(null)}
-            className={`station-panel flex flex-col transition-opacity ${panelActiveClass(leadProject.id)}`}
+            className={`station-panel flex flex-col transition-opacity duration-200 ${panelActiveClass(leadProject.id)}`}
             style={{ opacity: stationOpacity(leadProject.id) }}
           >
             <div
@@ -470,7 +345,7 @@ export function HomeConcourse() {
                   id={`station-${project.stationNumber}`}
                   onMouseEnter={() => setHoveredStation(project.id)}
                   onMouseLeave={() => setHoveredStation(null)}
-                  className={`station-panel flex flex-1 flex-col transition-opacity ${panelActiveClass(project.id)}`}
+                  className={`station-panel flex flex-1 flex-col transition-opacity duration-200 ${panelActiveClass(project.id)}`}
                   style={{ opacity: stationOpacity(project.id) }}
                 >
                   <div

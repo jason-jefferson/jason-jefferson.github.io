@@ -56,7 +56,7 @@ export function SiteHeader() {
         </Link>
 
         {/* Desktop route navigation */}
-        <nav aria-label="Primary navigation" className="hidden items-center gap-6 md:flex">
+        <nav aria-label="Primary navigation" className="hidden items-center gap-6 lg:flex">
           <ul className="flex items-center gap-6">
             {NAV_ITEMS.map((item) => {
               const active = isActive(item.href);
@@ -89,7 +89,7 @@ export function SiteHeader() {
                 href={PROFILE.resumePdfUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="transit-link flex items-center gap-1.5 text-[13.5px] font-semibold tracking-[0.01em] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                className="transit-link flex items-center gap-1.5 whitespace-nowrap text-[13.5px] font-semibold tracking-[0.01em] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
               >
                 <DownloadIcon className="h-3.5 w-3.5 text-[var(--ink-muted)]" />
                 Resume PDF
@@ -104,7 +104,7 @@ export function SiteHeader() {
 
           <a
             href={`mailto:${PROFILE.email}`}
-            className="route-button inline-flex items-center gap-2 rounded-[5px] px-4 py-2 text-[13px] font-bold tracking-[0.05em] text-white uppercase"
+            className="route-button inline-flex items-center gap-2 whitespace-nowrap rounded-[5px] px-4 py-2 text-[13px] font-bold tracking-[0.05em] text-white uppercase"
             style={{ backgroundColor: "var(--header-cobalt)" }}
           >
             Email Jason
@@ -113,7 +113,7 @@ export function SiteHeader() {
         </nav>
 
         {/* Mobile menu button */}
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-2 lg:hidden">
           <a
             href={`mailto:${PROFILE.email}`}
             className="inline-flex items-center gap-1 rounded-[5px] px-3 py-1.5 text-[12px] font-bold tracking-[0.04em] text-white uppercase"
@@ -140,7 +140,7 @@ export function SiteHeader() {
         <nav
           id="mobile-nav"
           aria-label="Mobile navigation"
-          className="border-t border-[var(--border-hairline)] px-4 py-3 md:hidden"
+          className="border-t border-[var(--border-hairline)] px-4 py-3 lg:hidden"
           style={{ backgroundColor: "var(--surface-panel)" }}
         >
           <ul className="flex flex-col gap-1">

@@ -159,29 +159,22 @@ body {
 .concourse-ground {
   background-color: var(--ground-concourse);
   background-image:
-    radial-gradient(circle at 12px 12px, rgba(168, 186, 204, 0.28) 2px, rgba(9, 13, 18, 0.55) 2.5px, transparent 3.2px),
-    radial-gradient(circle at 248px 12px, rgba(168, 186, 204, 0.28) 2px, rgba(9, 13, 18, 0.55) 2.5px, transparent 3.2px),
-    radial-gradient(circle at 12px 198px, rgba(168, 186, 204, 0.22) 2px, rgba(9, 13, 18, 0.5) 2.5px, transparent 3.2px),
-    radial-gradient(circle at 248px 198px, rgba(168, 186, 204, 0.22) 2px, rgba(9, 13, 18, 0.5) 2.5px, transparent 3.2px),
+    radial-gradient(circle at 14px 14px, rgba(160, 180, 200, 0.2) 1.5px, transparent 1.7px),
+    radial-gradient(circle at calc(100% - 14px) 14px, rgba(160, 180, 200, 0.2) 1.5px, transparent 1.7px),
     repeating-linear-gradient(
       90deg,
-      rgba(255, 255, 255, 0.04) 0px,
-      rgba(255, 255, 255, 0.04) 1px,
-      rgba(0, 0, 0, 0.24) 1px,
-      rgba(0, 0, 0, 0.24) 2px,
-      transparent 2px,
-      transparent 260px
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px,
+      transparent 240px
     ),
     repeating-linear-gradient(
       0deg,
-      rgba(255, 255, 255, 0.03) 0px,
-      rgba(255, 255, 255, 0.03) 1px,
-      rgba(0, 0, 0, 0.2) 1px,
-      rgba(0, 0, 0, 0.2) 2px,
-      transparent 2px,
-      transparent 210px
+      rgba(255, 255, 255, 0.02) 0px,
+      rgba(255, 255, 255, 0.02) 1px,
+      transparent 1px,
+      transparent 180px
     );
-  background-size: 260px 210px, 260px 210px, 260px 210px, 260px 210px, 260px 210px, 260px 210px;
 }
 
 .font-display {

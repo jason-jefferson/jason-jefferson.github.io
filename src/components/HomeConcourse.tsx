@@ -57,12 +57,13 @@ export function HomeConcourse() {
     <>
       {/* Unified Hero + Braided Dark Junction Region */}
       <section className="mx-auto max-w-[1360px] px-4 pt-5 sm:px-6 sm:pt-6 lg:px-8">
-        <div className="concourse-enter grid items-stretch gap-5 lg:grid-cols-[minmax(0,1fr)_224px]">
+        <div className="concourse-enter grid items-stretch gap-5 xl:grid-cols-[minmax(0,1fr)_224px]">
           {/* Left + Center Unified Concourse Canvas (transparent ground — no box around tracks) */}
-          <div className="relative flex flex-col justify-between lg:aspect-[1000/305] lg:min-h-[290px]">
-            {/* Integrated Braided Subway Junction (desktop lg+) */}
-            <div className="hidden lg:pointer-events-auto lg:absolute lg:inset-0 lg:block">
+          <div className="relative flex min-w-0 flex-col justify-between xl:aspect-[1000/305] xl:overflow-hidden">
+            {/* Integrated Braided Subway Junction (wide desktop xl+) */}
+            <div className="hidden xl:pointer-events-auto xl:absolute xl:inset-0 xl:block">
               <TransitJunctionSvg
+                variant="junction"
                 hoveredStation={hoveredStation}
                 pinnedStation={pinnedStation}
                 onHover={setHoveredStation}
@@ -71,20 +72,71 @@ export function HomeConcourse() {
             </div>
 
             {/* Foreground Identity + Open Northbound Track Corridor + Status Ledger */}
-            <div className="pointer-events-none relative z-10 grid items-start gap-5 lg:grid-cols-[minmax(0,58.5%)_10.5%_minmax(0,31%)] lg:gap-0 lg:pt-2">
+            <div className="pointer-events-none relative z-10 grid items-start gap-4 md:grid-cols-[minmax(0,1fr)_252px] md:items-center md:gap-5 lg:grid-cols-[minmax(0,1fr)_292px] xl:grid-cols-[minmax(0,58.5%)_10.5%_minmax(0,31%)] xl:items-start xl:gap-0 xl:pt-2">
               {/* Column 1: Wayfinding nameplate & concise factual thesis */}
-              <div className="pointer-events-auto flex flex-col justify-start lg:pr-4">
-                <h1 className="font-display text-[clamp(3.1rem,5.25vw,4.75rem)] font-extrabold leading-[0.88] tracking-[-0.015em] text-[var(--ink-primary)] uppercase">
-                  {PROFILE.name}
-                </h1>
-                <p className="mt-2.5 max-w-[50ch] text-[14px] leading-[1.45] text-[var(--ink-secondary)] xl:text-[14.5px]">
-                  <strong className="font-semibold text-[var(--ink-primary)]">
-                    Frontend Engineer
-                  </strong>{" "}
-                  · 8.5+ years across React, TypeScript, Angular, Next.js, WCAG
-                  AA, and technical SEO.
-                </p>
-                <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-[12.5px] font-semibold">
+              <div className="pointer-events-auto min-w-0 xl:pr-4">
+                <div className="flex items-center gap-3.5 sm:gap-4 lg:gap-5 xl:block">
+                  {/* Compact portrait placed left of name on mobile, tablet, and narrow desktop (< xl) */}
+                  <div className="w-[84px] shrink-0 sm:w-[96px] md:w-[108px] lg:w-[116px] xl:hidden">
+                    <HeadshotSlot
+                      src={PROFILE.headshotSrc}
+                      alt={PROFILE.headshotAlt}
+                      compact
+                    />
+                  </div>
+
+                  <div className="min-w-0 flex-1">
+                    <h1 className="font-display text-[clamp(2.45rem,5.25vw,4.75rem)] font-extrabold leading-[0.88] tracking-[-0.015em] text-[var(--ink-primary)] uppercase">
+                      {PROFILE.name}
+                    </h1>
+                    <p className="mt-2 max-w-[50ch] text-[13.5px] leading-[1.45] text-[var(--ink-secondary)] sm:mt-2.5 sm:text-[14px] xl:text-[14.5px]">
+                      <strong className="font-semibold text-[var(--ink-primary)]">
+                        Frontend Engineer
+                      </strong>{" "}
+                      · 8.5+ years across React, TypeScript, Angular, Next.js,
+                      WCAG AA, and technical SEO.
+                    </p>
+                    <div className="mt-3 hidden flex-wrap items-center gap-x-4 gap-y-2 text-[12.5px] font-semibold md:flex">
+                      <Link
+                        href="/projects"
+                        className="transit-link inline-flex items-center gap-1.5 text-[var(--ink-primary)] hover:text-[#9bc0ff]"
+                      >
+                        Explore 3 projects
+                        <ArrowRightIcon className="h-3.5 w-3.5" />
+                      </Link>
+                      <a
+                        href={PROFILE.linkedinUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="transit-link inline-flex items-center gap-1 text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                      >
+                        LinkedIn
+                        <ArrowUpRightIcon className="h-3 w-3" />
+                      </a>
+                      <a
+                        href={PROFILE.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="transit-link inline-flex items-center gap-1 text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                      >
+                        GitHub
+                        <ArrowUpRightIcon className="h-3 w-3" />
+                      </a>
+                      <a
+                        href={PROFILE.resumePdfUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="transit-link inline-flex items-center gap-1.5 text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                      >
+                        <DownloadIcon className="h-3.5 w-3.5" />
+                        Resume PDF
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Mobile quick links row (< md) */}
+                <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-[12.5px] font-semibold md:hidden">
                   <a
                     href={`mailto:${PROFILE.email}`}
                     className="route-button inline-flex items-center gap-1.5 rounded-[5px] px-3.5 py-2 text-[12px] font-bold tracking-[0.04em] text-white uppercase sm:hidden"
@@ -131,22 +183,22 @@ export function HomeConcourse() {
               </div>
 
               {/* Column 2: Open vertical corridor for northbound Cobalt 03 & Orange 02 tracks */}
-              <div className="hidden lg:block" aria-hidden="true" />
+              <div className="hidden xl:block" aria-hidden="true" />
 
-              {/* Column 3: Compact 5-row tabular status ledger (sits cleanly above continuing Eastbound 02 & 01 lines) */}
+              {/* Column 3: Compact 5-row tabular status ledger (sits cleanly above continuing Eastbound 02 & 01 lines on xl+) */}
               <dl
-                className="station-panel pointer-events-auto divide-y divide-[var(--border-hairline)] lg:mt-1"
+                className="station-panel pointer-events-auto divide-y divide-[var(--border-hairline)] xl:mt-1"
                 aria-label="Engineering status and verified summary"
               >
                 {STATUS_LEDGER.map((row) => (
                   <div
                     key={row.value}
-                    className="flex items-center justify-between gap-2 px-3.5 py-1.5 lg:py-[7px]"
+                    className="flex items-center justify-between gap-2 px-3.5 py-1.5 xl:py-[7px]"
                   >
                     <dt className="whitespace-nowrap font-mono-tabular text-[11px] font-semibold tracking-[0.03em] text-[var(--ink-primary)] uppercase xl:text-[11.5px]">
                       {row.value}
                     </dt>
-                    <dd className="hidden text-right text-[11px] font-medium text-[var(--ink-muted)] xl:block">
+                    <dd className="block text-right text-[11px] font-medium text-[var(--ink-muted)] md:hidden lg:block">
                       {row.label}
                     </dd>
                   </div>
@@ -154,9 +206,20 @@ export function HomeConcourse() {
               </dl>
             </div>
 
-            {/* Compact interactive route selector on tablet/mobile (< lg) */}
+            {/* Full-width Braided Routes Band (mobile, tablet, and narrow desktop < xl) */}
+            <div className="mt-3 w-full overflow-hidden sm:mt-4 xl:hidden">
+              <TransitJunctionSvg
+                variant="band"
+                hoveredStation={hoveredStation}
+                pinnedStation={pinnedStation}
+                onHover={setHoveredStation}
+                onTogglePin={togglePin}
+              />
+            </div>
+
+            {/* Touch-friendly interactive route selector on mobile (< md) */}
             <div
-              className="mt-4 flex flex-wrap items-center gap-2 lg:hidden"
+              className="mt-3 flex flex-wrap items-center gap-2 md:hidden"
               aria-label="Featured project routes"
             >
               {LINE_ORDER.map((line) => {
@@ -189,8 +252,8 @@ export function HomeConcourse() {
             </div>
           </div>
 
-          {/* Far Right: Framed Portrait Station Slot */}
-          <div className="mx-auto flex w-full max-w-[230px] flex-col justify-center lg:max-w-none">
+          {/* Far Right: Framed Portrait Station Slot (wide desktop xl+) */}
+          <div className="hidden xl:flex xl:flex-col xl:justify-center">
             <HeadshotSlot src={PROFILE.headshotSrc} alt={PROFILE.headshotAlt} />
           </div>
         </div>
@@ -198,7 +261,7 @@ export function HomeConcourse() {
         {/* Route Filter / Pin Indicator Strip */}
         <div className="mt-3 mb-4 flex min-h-[26px] flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2 text-[11.5px] font-medium text-[var(--ink-muted)]">
-            <span className="hidden lg:inline">
+            <span className="hidden md:inline">
               Hover a track or station to preview · Click to pin a route
             </span>
             {pinnedMeta && (
@@ -225,7 +288,7 @@ export function HomeConcourse() {
             )}
           </div>
 
-          <div className="hidden items-center gap-1.5 lg:flex">
+          <div className="hidden items-center gap-1.5 md:flex">
             {LINE_ORDER.map((line) => {
               const token = LINE_TOKENS[line.color];
               const isPinned = pinnedStation === line.id;

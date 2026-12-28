@@ -3,16 +3,67 @@ import { LINE_TOKENS, type ProjectItem } from "@/data/portfolio";
 interface HeadshotSlotProps {
   src: string | null;
   alt: string;
+  compact?: boolean;
 }
 
-export function HeadshotSlot({ src, alt }: HeadshotSlotProps) {
+export function HeadshotSlot({ src, alt, compact = false }: HeadshotSlotProps) {
+  if (compact) {
+    return (
+      <div
+        className="flex flex-col overflow-hidden rounded-[7px] border border-[var(--border-strong)] p-1.5"
+        style={{ backgroundColor: "var(--surface-panel)" }}
+        data-portrait-slot="compact"
+      >
+        <div
+          className="relative aspect-square w-full overflow-hidden rounded-[4px] border border-[var(--border-hairline)]"
+          style={{ backgroundColor: "var(--surface-inset)" }}
+        >
+          {src ? (
+            <img
+              src={src}
+              alt={alt}
+              className="h-full w-full object-cover object-top"
+            />
+          ) : (
+            <div className="flex h-full w-full items-center justify-center">
+              <div className="relative flex h-12 w-12 items-center justify-center sm:h-14 sm:w-14 md:h-16 md:w-16">
+                <span
+                  className="absolute inset-0 rounded-full border border-dashed border-[var(--border-strong)]"
+                  aria-hidden="true"
+                />
+                <span
+                  className="absolute inset-1.5 rounded-full border-[2px]"
+                  style={{
+                    borderColor: "var(--line-orange)",
+                    backgroundColor: "rgba(29, 85, 201, 0.22)",
+                  }}
+                  aria-hidden="true"
+                />
+                <span className="font-display text-2xl font-extrabold tracking-tight text-[var(--ink-primary)] sm:text-3xl">
+                  JJ
+                </span>
+              </div>
+            </div>
+          )}
+        </div>
+        <div
+          className="mt-1.5 rounded-[3px] px-1.5 py-0.5 text-center font-mono-tabular text-[9.5px] font-medium tracking-[0.06em] text-[var(--ink-secondary)] uppercase"
+          style={{ backgroundColor: "var(--surface-elevated)" }}
+        >
+          PHL · JJ
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div
-      className="flex h-full flex-col overflow-hidden rounded-[8px] border border-[var(--border-strong)] p-2"
+      className="flex flex-col overflow-hidden rounded-[8px] border border-[var(--border-strong)] p-2"
       style={{ backgroundColor: "var(--surface-panel)" }}
+      data-portrait-slot="full"
     >
       <div
-        className="relative aspect-[4/4.2] w-full overflow-hidden rounded-[4px] border border-[var(--border-hairline)] xl:aspect-auto xl:flex-1"
+        className="relative aspect-[4/4.2] w-full overflow-hidden rounded-[4px] border border-[var(--border-hairline)]"
         style={{ backgroundColor: "var(--surface-inset)" }}
       >
         {src ? (

@@ -8,11 +8,11 @@ interface HeadshotSlotProps {
 export function HeadshotSlot({ src, alt }: HeadshotSlotProps) {
   return (
     <div
-      className="flex flex-col overflow-hidden rounded-[8px] border border-[var(--border-strong)] p-2"
+      className="flex h-full flex-col overflow-hidden rounded-[8px] border border-[var(--border-strong)] p-2"
       style={{ backgroundColor: "var(--surface-panel)" }}
     >
       <div
-        className="relative aspect-[4/4.2] w-full overflow-hidden rounded-[4px] border border-[var(--border-hairline)]"
+        className="relative aspect-[4/4.2] w-full overflow-hidden rounded-[4px] border border-[var(--border-hairline)] xl:aspect-auto xl:flex-1"
         style={{ backgroundColor: "var(--surface-inset)" }}
       >
         {src ? (

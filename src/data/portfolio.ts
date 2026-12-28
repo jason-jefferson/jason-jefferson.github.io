@@ -55,8 +55,8 @@ export const PROFILE = {
   githubDisplay: "github.com/jason-jefferson",
   siteUrl: "https://jason-jefferson.github.io",
   resumePdfUrl: "/jason-jefferson-resume.pdf",
-  /** Drop your real portrait in /public/images/headshot.jpg and set "/images/headshot.jpg" here. */
-  headshotSrc: null as string | null,
+  /** Real portrait stored in /public/images/headshot.jpg. */
+  headshotSrc: "/images/headshot.jpg" as string | null,
   headshotAlt: "Portrait of Jason Jefferson, Frontend Engineer",
   summaryShort:
     "Frontend Engineer with 8.5+ years building scalable, accessible web applications across React, Angular, TypeScript, Next.js, and Gatsby.",
@@ -102,8 +102,9 @@ export const PROJECTS: ProjectItem[] = [
     stack: ["JavaScript", "HTML5", "CSS3", "Tailwind CSS", "Firebase Firestore"],
     liveUrl: "https://jason-jefferson.github.io/safety-champion-hub/",
     repoUrl: "https://github.com/jason-jefferson/safety-champion-hub",
-    screenshotSrc: null,
-    screenshotAlt: "Screenshot of Safety Champion Hub mobile-first operations interface",
+    screenshotSrc: "/images/safety-champion-hub.png",
+    screenshotAlt:
+      "Safety Champion Hub Grade History and Score Trend dashboard showing average shift score, cluster grades, and CSV export",
     schematicModules: [
       { code: "M1", name: "Stow Tracker", detail: "87 aisles · 6 clusters" },
       { code: "M2", name: "End-of-Stow Audit", detail: "Weighted score & trend" },
@@ -143,8 +144,9 @@ export const PROJECTS: ProjectItem[] = [
     stack: ["Next.js 16", "React 19", "TypeScript", "Vanilla CSS", "Cloud Firestore", "SQLite"],
     liveUrl: null,
     repoUrl: null,
-    screenshotSrc: null,
-    screenshotAlt: "Screenshot of PixelPolish consulting CRM and SEO scorecard interface",
+    screenshotSrc: "/images/pixelpolish.png",
+    screenshotAlt:
+      "PixelPolish Command Center CRM dashboard showing monthly recurring revenue, pipeline snapshot, follow-up queue, and monthly care tasks",
     schematicModules: [
       { code: "RT", name: "App Router", detail: "13 pages & 3 storefronts" },
       { code: "API", name: "Route Handlers", detail: "15 SSRF-hardened routes" },
@@ -182,8 +184,9 @@ export const PROJECTS: ProjectItem[] = [
     stack: ["React 19", "TypeScript", "Vite", "Tailwind CSS v4", "Firebase Firestore", "Gemini API"],
     liveUrl: null,
     repoUrl: "https://github.com/jason-jefferson/youtube-summarizer",
-    screenshotSrc: null,
-    screenshotAlt: "Screenshot of YouTube AI Knowledge Hub split-screen theater dashboard",
+    screenshotSrc: "/images/youtube-ai-knowledge-hub.png",
+    screenshotAlt:
+      "YouTube AI Knowledge Hub split-screen theater view with embedded player, topic filters, and clickable timestamped AI summaries",
     schematicModules: [
       { code: "LIB", name: "Grid Library", detail: "Searchable video index" },
       { code: "THM", name: "Theater Mode", detail: "Split-screen + [MM:SS]" },

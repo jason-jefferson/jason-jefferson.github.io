@@ -1,12 +1,12 @@
-# Adding Your Real Headshot & Project Screenshots
+# Headshot & Project Screenshots
 
-Drop your real images into this folder (`public/images/`), then update the matching `null` paths in `src/data/portfolio.ts`:
+This folder holds the active portrait and project screenshots served from `/images/` on the static GitHub Pages export:
 
-| Asset | Recommended Filename | Recommended Aspect Ratio | Where to Set |
+| Asset | Active Filename | Current Dimensions | Where Set |
 | --- | --- | --- | --- |
-| Personal headshot | `headshot.jpg` | `1:1` or `4:5` (min `800×800`) | `PROFILE.headshotSrc = "/images/headshot.jpg"` |
-| Safety Champion Hub | `safety-champion-hub.png` | `16:10` (min `1280×800`) | `PROJECTS[0].screenshotSrc = "/images/safety-champion-hub.png"` |
-| PixelPolish | `pixelpolish.png` | `16:10` (min `1280×800`) | `PROJECTS[1].screenshotSrc = "/images/pixelpolish.png"` |
-| YouTube AI Knowledge Hub | `youtube-ai-knowledge-hub.png` | `16:10` (min `1280×800`) | `PROJECTS[2].screenshotSrc = "/images/youtube-ai-knowledge-hub.png"` |
+| Personal headshot | `headshot.jpg` | `969×968` | `PROFILE.headshotSrc = "/images/headshot.jpg"` |
+| Safety Champion Hub | `safety-champion-hub.png` | `1280×900` | `PROJECTS[0].screenshotSrc = "/images/safety-champion-hub.png"` |
+| PixelPolish | `pixelpolish.png` | `1440×900` | `PROJECTS[1].screenshotSrc = "/images/pixelpolish.png"` |
+| YouTube AI Knowledge Hub | `youtube-ai-knowledge-hub.png` | `1280×712` | `PROJECTS[2].screenshotSrc = "/images/youtube-ai-knowledge-hub.png"` |
 
-After replacing any `null` value, rebuild with `npm run build` so the static GitHub Pages export in `out/` includes the images.
+To swap any image later, overwrite the matching file (keeping the recommended `1:1` headshot or `16:9`–`16:10` screenshot aspect ratio) and run `npm run build` so `out/images/` updates.

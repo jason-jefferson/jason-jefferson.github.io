@@ -125,7 +125,7 @@ export function ProjectMediaSlot({ project, compact = false }: ProjectMediaSlotP
       style={{ backgroundColor: "var(--surface-inset)" }}
     >
       {project.screenshotSrc ? (
-        <div className={compact ? "aspect-[16/9] w-full" : "aspect-[16/10] w-full"}>
+        <div className="aspect-[16/9] w-full overflow-hidden">
           <img
             src={project.screenshotSrc}
             alt={project.screenshotAlt}

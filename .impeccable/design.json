@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "name": "Transit Atlas (Dark Concourse)",
+  "directionSeed": "seed:4dffb1e025e0d07d",
+  "mode": "experience",
+  "platform": "web",
+  "palette": {
+    "ground": "#141b23",
+    "surfaceHeader": "#18212b",
+    "surfacePanel": "#1b242f",
+    "surfaceElevated": "#222e3c",
+    "surfaceInset": "#111820",
+    "borderHairline": "#2f3f50",
+    "borderStrong": "#4a5e75",
+    "inkPrimary": "#f2f4f6",
+    "inkSecondary": "#c6d1dc",
+    "inkMuted": "#98a9ba",
+    "emerald": { "header": "#146b43", "line": "#1f9d64" },
+    "orange": { "header": "#a83d08", "line": "#ea6a1f" },
+    "cobalt": { "header": "#1d55c9", "line": "#3b78f7" }
+  },
+  "typography": {
+    "display": "Barlow Condensed",
+    "body": "Public Sans",
+    "mono": "JetBrains Mono",
+    "selfHostedPath": "public/fonts/"
+  },
+  "routes": ["/", "/projects", "/experience"]
+}
